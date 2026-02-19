@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
+/* 달빛정원 디자인 시스템 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* 브랜드 색상 */
+  --dalbit-cream: #E8DDD0;
+  --dalbit-ivory: #F5F0E8;
+  --dalbit-sage: #7B9E87;
+  --dalbit-gold: #D4A574;
+  --dalbit-charcoal: #2D2D2D;
+  --dalbit-gray: #6B6B6B;
+
+  /* 오행 색상 (PRD 기준) */
+  --ohaeng-wood: #4A7C59;
+  --ohaeng-fire: #C75146;
+  --ohaeng-earth: #D4A574;
+  --ohaeng-metal: #E8E4E0;
+  --ohaeng-water: #4A6FA5;
+
+  /* 배경/전경 - 다크 테마 기본 */
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+  --card-bg: rgba(30, 41, 59, 0.5);
+  --card-border: rgba(148, 163, 184, 0.2);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-dalbit-cream: var(--dalbit-cream);
+  --color-dalbit-ivory: var(--dalbit-ivory);
+  --color-dalbit-sage: var(--dalbit-sage);
+  --color-dalbit-gold: var(--dalbit-gold);
+  --color-ohaeng-wood: var(--ohaeng-wood);
+  --color-ohaeng-fire: var(--ohaeng-fire);
+  --color-ohaeng-earth: var(--ohaeng-earth);
+  --color-ohaeng-metal: var(--ohaeng-metal);
+  --color-ohaeng-water: var(--ohaeng-water);
+  --font-sans: var(--font-noto-sans-kr), system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif-kr), 'Noto Serif KR', serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* 제목용 명조체 */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+}
+
+/* 숫자/한자 강조 */
+.font-hanja {
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
+/* 오행 색상 유틸리티 */
+.ohaeng-wood { color: var(--ohaeng-wood); }
+.ohaeng-fire { color: var(--ohaeng-fire); }
+.ohaeng-earth { color: var(--ohaeng-earth); }
+.ohaeng-metal { color: var(--ohaeng-metal); }
+.ohaeng-water { color: var(--ohaeng-water); }
+
+.bg-ohaeng-wood { background-color: var(--ohaeng-wood); }
+.bg-ohaeng-fire { background-color: var(--ohaeng-fire); }
+.bg-ohaeng-earth { background-color: var(--ohaeng-earth); }
+.bg-ohaeng-metal { background-color: var(--ohaeng-metal); }
+.bg-ohaeng-water { background-color: var(--ohaeng-water); }
+
+/* 달빛정원 브랜드 색상 유틸리티 */
+.text-dalbit-cream { color: var(--dalbit-cream); }
+.text-dalbit-ivory { color: var(--dalbit-ivory); }
+.text-dalbit-sage { color: var(--dalbit-sage); }
+.text-dalbit-gold { color: var(--dalbit-gold); }
+.text-dalbit-charcoal { color: var(--dalbit-charcoal); }
+.text-dalbit-gray { color: var(--dalbit-gray); }
+
+.bg-dalbit-cream { background-color: var(--dalbit-cream); }
+.bg-dalbit-ivory { background-color: var(--dalbit-ivory); }
+.bg-dalbit-sage { background-color: var(--dalbit-sage); }
+.bg-dalbit-gold { background-color: var(--dalbit-gold); }
+
+/* 기둥 카드 스타일 */
+.pillar-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 16px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.pillar-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.15);
+}
+
+/* 입력 필드 스타일 */
+.input-field {
+  background: rgba(30, 41, 59, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 16px;
+  width: 100%;
+  color: white;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--dalbit-sage);
+  box-shadow: 0 0 0 3px rgba(123, 158, 135, 0.2);
+}
+
+/* 달빛 버튼 스타일 */
+.btn-dalbit {
+  background: linear-gradient(135deg, var(--dalbit-sage), #5a8a6a);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(123, 158, 135, 0.3);
+}
+
+.btn-dalbit:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(123, 158, 135, 0.4);
+}
+
+.btn-dalbit:active {
+  transform: scale(0.98);
+}
+
+.btn-dalbit:disabled {
+  background: #4a5568;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* 골드 버튼 */
+.btn-gold {
+  background: linear-gradient(135deg, var(--dalbit-gold), #c49a5f);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(212, 165, 116, 0.3);
+}
+
+.btn-gold:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(212, 165, 116, 0.4);
+}
+
+/* 글래스모피즘 카드 */
+.glass-card {
+  background: rgba(30, 41, 59, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 16px;
+}
+
+/* 달빛 그라데이션 배경 */
+.bg-dalbit-gradient {
+  background: linear-gradient(
+    180deg,
+    #0f172a 0%,
+    #1e1b4b 30%,
+    #312e81 50%,
+    #1e1b4b 70%,
+    #0f172a 100%
+  );
+}
+
+/* 별빛 애니메이션 */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.star {
+  animation: twinkle 2s ease-in-out infinite;
+}
+
+/* 달빛 글로우 효과 */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(212, 165, 116, 0.4);
+}
+
+.glow-sage {
+  box-shadow: 0 0 20px rgba(123, 158, 135, 0.4);
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+/* 숨김 스크롤바 */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
